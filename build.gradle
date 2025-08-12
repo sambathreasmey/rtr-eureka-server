@@ -9,7 +9,26 @@ group = 'com.sambathreasmey'
 version = '1.0'
 
 // Jib Configuration
+jib {
+    from {
+        image = 'eclipse-temurin:21-jre-alpine'
+        //image = 'gcr.io/distroless/java21-debian12'
+    }
 
+    to {
+        //dockerhub
+//        image = "sambathreasmey/rtr-eureka-server"
+
+        image = "ghcr.io/sambathreasmey/${project.name}"
+
+        tags = [project.version] as List<String>
+        // For private registry authentication
+        auth {
+            username = "sambathreasmey"
+
+        }
+    }
+}
 
 java {
     toolchain {
